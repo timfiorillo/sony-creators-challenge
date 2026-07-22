@@ -1,0 +1,1023 @@
+<!--
+  CREATORS CHALLENGE — PHOTO WITH SONY CAMERA CONTEST
+  Self-contained landing page section for Unique Photo's site CMS.
+  No header/footer/nav included — drop this block into the page body.
+
+  BEFORE PUBLISHING, please swap in the real values marked TODO:
+    - contest@uniquephoto.com          → confirmed inbox for entries
+    - links to each category's real submission form (currently mailto: prefilled entries)
+    - the "View Official Rules" link   → hosted PDF of the Sony Official Rules
+-->
+<div class="ccc-wrap">
+  <style>
+    .ccc-wrap {
+      --ink: #141414;
+      --ink-soft: #4a4742;
+      --paper: #ffffff;
+      --paper-alt: #f6f4ef;
+      --line: #e3ded2;
+      --sony-orange: #ed7e1f;
+      --sony-orange-deep: #8e4c13;
+      --sony-orange-pale: #fce3c9;
+      --maroon: #7c2f3f;
+      --mustard: #b8912e;
+      --teal: #1c6e69;
+      --navy: #1f3a5f;
+      --radius: 14px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+      max-width: 1280px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ccc-wrap * {
+      box-sizing: border-box;
+    }
+
+    .ccc-wrap img,
+    .ccc-wrap svg {
+      display: block;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+    .ccc-wrap .ccc-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    .ccc-wrap .ccc-mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    .ccc-wrap .ccc-eyebrow {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ccc-wrap section {
+      padding: 72px 6vw;
+    }
+
+    .ccc-wrap .ccc-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .mbottom-170 {
+      margin-bottom: 170px !important;
+    }
+
+    /* ---------- HERO ---------- */
+    .ccc-hero {
+      background: #000000;
+      color: #fff;
+      padding: 88px 6vw 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ccc-hero .ccc-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ccc-hero .ccc-eyebrow {
+      color: var(--sony-orange);
+    }
+
+    .ccc-hero h1 {
+      font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+      line-height: 1.05;
+      margin: 18px 0 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .ccc-hero h1 span {
+      color: var(--sony-orange);
+    }
+
+    .ccc-hero p.ccc-lede {
+      font-size: 1.08rem;
+      color: #d9d5c9;
+      max-width: 46ch;
+      margin: 0 0 30px;
+    }
+
+    .herofill {
+      position: absolute;
+      top: 0px;
+      right: 0px;
+      z-index: 1;
+      width: 100%;
+      background: linear-gradient(to left, rgb(0 0 0 / 0%), rgb(0 0 0 / 89%)), url(https://cdn.uniquephoto.com/resources/uniquephoto/images/landing/creators-challenge/sony/lanterns-sony.webp);
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: 100%;
+      background-position: bottom;
+      max-width: 1200px;
+    }
+
+    .herofill img {
+      width: 100%;
+    }
+
+    .ccc-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ccc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .ccc-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .ccc-btn:focus-visible {
+      outline: 3px solid var(--sony-orange-pale);
+      outline-offset: 2px;
+    }
+
+    .ccc-btn-solid {
+      background: var(--sony-orange);
+      color: #241200;
+      box-shadow: 0 6px 18px rgba(237, 126, 31, 0.35);
+    }
+
+    .ccc-btn-solid:hover {
+      background: #f39a4a;
+    }
+
+    .ccc-btn-ghost {
+      background: transparent;
+      color: #f2efe4;
+      border-color: rgba(242, 239, 228, 0.35);
+    }
+
+    .ccc-btn-ghost:hover {
+      border-color: #f2efe4;
+    }
+
+    .ccc-fineprint {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: #a29c8d;
+    }
+
+    .ccc-fineprint strong {
+      color: #d9d5c9;
+    }
+
+    /* aperture graphic */
+    .ccc-aperture-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .ccc-aperture {
+      width: min(360px, 100%);
+      height: auto;
+    }
+
+    .ccc-ring-outer {
+      fill: none;
+      stroke: var(--sony-orange);
+      stroke-width: 2.5;
+      opacity: 0.9;
+    }
+
+    .ccc-ring-ticks {
+      fill: none;
+      stroke: var(--sony-orange);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 2 15;
+      opacity: 0.45;
+    }
+
+    .ccc-blades {
+      transform-origin: 200px 200px;
+      animation: ccc-spin 50s linear infinite;
+    }
+
+    .ccc-blade {
+      stroke: rgba(0, 0, 0, 0.25);
+      stroke-width: 1;
+      mix-blend-mode: screen;
+      opacity: 0.85;
+    }
+
+    .ccc-blade-1 {
+      fill: var(--maroon);
+    }
+
+    .ccc-blade-2 {
+      fill: var(--mustard);
+    }
+
+    .ccc-blade-3 {
+      fill: var(--teal);
+    }
+
+    .ccc-blade-4 {
+      fill: var(--navy);
+    }
+
+    .ccc-hub {
+      fill: var(--ink);
+      stroke: var(--sony-orange);
+      stroke-width: 2;
+    }
+
+    .ccc-hub-text {
+      fill: var(--sony-orange);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 30px;
+    }
+
+    @keyframes ccc-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ccc-blades {
+        animation: none;
+      }
+    }
+
+    /* ---------- SECTION HEADERS ---------- */
+    .ccc-section-head {
+      max-width: 62ch;
+      margin-bottom: 40px;
+    }
+
+    .ccc-section-head .ccc-eyebrow {
+      color: var(--sony-orange-deep);
+    }
+
+    .ccc-section-head h2 {
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      margin: 10px 0 8px;
+      font-weight: 700;
+    }
+
+    .ccc-section-head p {
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* ---------- CATEGORIES ---------- */
+    .ccc-categories {
+      background: var(--paper-alt);
+    }
+
+    .ccc-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .ccc-cat-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--cat-color, var(--sony-orange));
+      border-radius: var(--radius);
+      padding: 26px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .ccc-cat-card:hover {
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .ccc-cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--cat-color, var(--sony-orange)) 14%, white);
+    }
+
+    .ccc-cat-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--cat-color, var(--sony-orange));
+    }
+
+    .ccc-cat-card h3 {
+      font-size: 1.08rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .ccc-cat-card p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    .ccc-cat-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cat-color, var(--sony-orange-deep));
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ccc-cat-link:hover {
+      text-decoration: underline;
+    }
+
+    .ccc-cat-portrait {
+      --cat-color: var(--maroon);
+    }
+
+    .ccc-cat-landscape {
+      --cat-color: var(--mustard);
+    }
+
+    .ccc-cat-wildlife {
+      --cat-color: var(--teal);
+    }
+
+    .ccc-cat-street {
+      --cat-color: var(--navy);
+    }
+
+    /* ---------- PRIZE ---------- */
+    .ccc-prize {
+      background: linear-gradient(135deg, #1c1712 0%, var(--ink) 60%);
+      color: #fff;
+      border-radius: 20px;
+      margin: 0 6vw;
+      margin-top: -150px;
+      padding: 52px 6vw;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .ccc-prize-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--sony-orange);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ccc-prize-amount span {
+      display: block;
+      font-size: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #cfc9b8;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    .ccc-prize-copy h3 {
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+    }
+
+    .ccc-prize-copy p {
+      color: #cfc9b8;
+      margin: 0 0 8px;
+      max-width: 60ch;
+    }
+
+    .ccc-prize-copy .ccc-note {
+      font-size: 0.82rem;
+      color: #9c9585;
+      margin-top: 14px;
+    }
+
+    /* ---------- HOW TO ENTER + RULES (two column, mirrors existing card pattern) ---------- */
+    .ccc-howto .ccc-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .ccc-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .ccc-steps li {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .ccc-steps li:last-child {
+      border-bottom: none;
+    }
+
+    .ccc-step-num {
+      width: 30px;
+      height: 30px;
+      background: var(--ink);
+      color: var(--sony-orange);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .ccc-steps p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .ccc-steps strong {
+      font-weight: 700;
+    }
+
+    .ccc-rules-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 24px 20px;
+    }
+
+    .ccc-rule {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ccc-rule:last-child {
+      border-bottom: none;
+    }
+
+    .ccc-rule-icon {
+      color: var(--sony-orange-deep);
+    }
+
+    .ccc-rule h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .ccc-rule p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .ccc-rule b {
+      color: var(--ink);
+    }
+
+    /* ---------- JUDGING BARS ---------- */
+    .ccc-judging {
+      background: var(--paper-alt);
+    }
+
+    .ccc-judge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .ccc-judge-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .ccc-judge-item .ccc-pct {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--sony-orange-deep);
+    }
+
+    .ccc-judge-item h4 {
+      margin: 6px 0 8px;
+      font-size: 1rem;
+    }
+
+    .ccc-judge-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .ccc-bar-track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 4px;
+      margin: 12px 0 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+    }
+
+    .ccc-bar-fill {
+      height: 100%;
+      background: var(--sony-orange);
+    }
+
+    .fillfull {
+      opacity: 1;
+    }
+
+    .fillmute {
+      opacity: .3;
+    }
+
+    /* ---------- DATES TIMELINE ---------- */
+    .ccc-dates-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .ccc-dates-track::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      background: var(--line);
+    }
+
+    .ccc-date-item {
+      position: relative;
+      padding: 0 14px;
+      text-align: left;
+    }
+
+    .ccc-date-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--sony-orange);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ccc-date-item h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+
+    .ccc-date-item p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- CTA BAR ---------- */
+    .ccc-ctabar {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 16px;
+      margin: 0 6vw 72px;
+      padding: 30px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ccc-ctabar p {
+      margin: 0;
+      color: #cfc9b8;
+      font-size: 0.92rem;
+      max-width: 50ch;
+    }
+
+    .ccc-ctabar .ccc-ctabar-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ccc-btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    .ccc-btn-outline-light:hover {
+      border-color: #fff;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .ccc-hero .ccc-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .ccc-aperture-wrap {
+        order: -1;
+        margin-bottom: 8px;
+      }
+
+      .ccc-aperture {
+        width: 220px;
+      }
+
+      .ccc-cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ccc-howto .ccc-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .ccc-prize {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .ccc-judge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ccc-dates-track {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 28px;
+      }
+
+      .ccc-dates-track::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ccc-cat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ccc-wrap section {
+        padding: 56px 5vw;
+      }
+    }
+  </style>
+
+  <!-- ============ HERO ============ -->
+  <section class="ccc-hero">
+    <div class="ccc-inner">
+      <div>
+        <div class="ccc-eyebrow">Unique Photo × Sony Alpha</div>
+        <h1 class="ccc-display">Creators Challenge:<br><span>Sony</span></h1>
+        <p class="ccc-lede">Four themes, one Sony camera, your eye. Submit your best portrait, landscape, wildlife, or
+          street shot for a chance to win $2,000 in Sony gear and a spotlight across our store, site, and Instagram.</p>
+        <div class="ccc-cta-row">
+          <a class="ccc-btn ccc-btn-solid" href="#ccc-categories">Enter the Contest</a>
+          <a class="ccc-btn ccc-btn-ghost" href="#ccc-rules">View Contest Rules</a>
+        </div>
+        <p class="ccc-fineprint"><strong>Open now through August 28, 2026.</strong> No purchase necessary. Must be 18+
+          (19+ in AL, NE) and a legal U.S. resident.</p>
+      </div>
+      <div class="ccc-aperture-wrap">
+        <svg class="ccc-aperture" viewBox="0 0 400 400" role="img"
+          aria-label="Illustrated camera aperture with four colored blades, one for each contest theme">
+          <circle cx="200" cy="200" r="188" class="ccc-ring-outer"></circle>
+          <circle cx="200" cy="200" r="168" class="ccc-ring-ticks"></circle>
+          <g class="ccc-blades">
+            <path class="ccc-blade ccc-blade-1" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
+              transform="rotate(0 200 200)"></path>
+            <path class="ccc-blade ccc-blade-2" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
+              transform="rotate(90 200 200)"></path>
+            <path class="ccc-blade ccc-blade-3" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
+              transform="rotate(180 200 200)"></path>
+            <path class="ccc-blade ccc-blade-4" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
+              transform="rotate(270 200 200)"></path>
+          </g>
+          <circle cx="200" cy="200" r="54" class="ccc-hub"></circle>
+          <text x="200" y="209" class="ccc-hub-text" text-anchor="middle">&#402;/4</text>
+        </svg>
+      </div>
+    </div>
+    <div class="herofill">&nbsp;</div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section class="ccc-categories" id="ccc-categories">
+    <div class="ccc-inner mbottom-170">
+      <div class="ccc-section-head">
+        <div class="ccc-eyebrow">Four Themes, One Contest</div>
+        <h2 class="ccc-display">Choose your theme</h2>
+        <p>Submit one photo per theme, up to four total. Every entry must be captured on a Sony camera during the
+          promotion period — one grand prize winner is chosen from all four.</p>
+      </div>
+      <div class="ccc-cat-grid">
+        <div class="ccc-cat-card ccc-cat-portrait">
+          <div class="ccc-cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.5"></circle>
+              <path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"></path>
+            </svg>
+          </div>
+          <h3>Portrait</h3>
+          <p>Faces, expression, connection — tell us who they are in a single frame.</p>
+          <a class="ccc-cat-link" href="">Submit a portrait
+            &rarr;</a>
+        </div>
+        <div class="ccc-cat-card ccc-cat-landscape">
+          <div class="ccc-cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18l6-8 4 5 2-3 6 6"></path>
+              <circle cx="17" cy="6" r="2"></circle>
+            </svg>
+          </div>
+          <h3>Landscape</h3>
+          <p>Scale, light, and place. Show us a view worth stopping to look at.</p>
+          <a class="ccc-cat-link" href="">Submit a
+            landscape &rarr;</a>
+        </div>
+        <div class="ccc-cat-card ccc-cat-wildlife">
+          <div class="ccc-cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M3 15c4-9 9-10 18-9-2 2-3 3-6 3.5 3 1 4.5 2 5 4.5-3-.5-5-.5-7 .5 1 2 1 4-1 6-1-2.5-2.5-4-5-4.5C5 16 4 15.5 3 15z">
+              </path>
+            </svg>
+          </div>
+          <h3>Bird &amp; Wildlife</h3>
+          <p>Animals in the wild, caught in the moment. Patience shows in the frame.</p>
+          <a class="ccc-cat-link" href="">Submit a wildlife
+            shot &rarr;</a>
+        </div>
+        <div class="ccc-cat-card ccc-cat-street">
+          <div class="ccc-cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v18M16 3v18M4 8h4M16 8h4M4 16h4M16 16h4"></path>
+            </svg>
+          </div>
+          <h3>Travel &amp; Street</h3>
+          <p>Everyday life, unscripted, wherever the road takes you.</p>
+          <a class="ccc-cat-link" href="">Submit a street shot
+            &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIZE ============ -->
+  <section style="padding-top:0;padding-bottom:0;">
+    <div class="ccc-prize">
+      <div class="ccc-prize-amount">$2,000<span>Sony Gear, ERV</span></div>
+      <div class="ccc-prize-copy">
+        <h3 class="ccc-display">One grand prize. The spotlight is yours.</h3>
+        <p>Our winner selects $2,000 worth of Sony Electronics imaging gear — any product, their choice, up to the
+          prize's estimated retail value (ERV).</p>
+        <p>Their winning shot gets featured in-store, on our website, and across Instagram and X with
+          <strong>#SonyPhotoContest</strong>, tagged to @UniquePhoto, @SonyAlpha, and @SonyElectronics — for up to four
+          weeks.
+        </p>
+        <p class="ccc-note">Odds of winning depend on the number of eligible entries received. Prize is nontransferable
+          and nonredeemable for cash. See Official Rules for full terms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO ENTER + RULES ============ -->
+  <section class="ccc-howto">
+    <div class="ccc-inner">
+      <div>
+        <div class="ccc-section-head" style="margin-bottom:24px;">
+          <div class="ccc-eyebrow">Getting Started</div>
+          <h2 class="ccc-display">How to submit</h2>
+        </div>
+        <ol class="ccc-steps">
+          <li><span class="ccc-step-num">1</span>
+            <p>Shoot your photo on a <strong>Sony camera</strong> during the promotion period, June 15 &ndash; August
+              28, 2026.</p>
+          </li>
+          <li><span class="ccc-step-num">2</span>
+            <p>Export as <strong>JPEG or TIFF</strong> with EXIF data intact. No watermarks or signatures.</p>
+          </li>
+          <li><span class="ccc-step-num">3</span>
+            <p>Pick your theme &mdash; portrait, landscape, wildlife, or street &mdash; from the categories above.</p>
+          </li>
+          <li><span class="ccc-step-num">4</span>
+            <p>Use the Submit Entry button for your desired theme. Follow the form iunstructions to upload your photo.
+            </p>
+          </li>
+          <li><span class="ccc-step-num">5</span>
+            <p>That's it &mdash; up to one entry per theme, four total. Our panel takes it from there.</p>
+          </li>
+        </ol>
+      </div>
+      <div id="ccc-rules">
+        <div class="ccc-section-head" style="margin-bottom:24px;">
+          <div class="ccc-eyebrow">Entry Requirements</div>
+          <h2 class="ccc-display">Contest rules</h2>
+        </div>
+        <div class="ccc-rules-card">
+          <div class="ccc-rule">
+            <svg class="ccc-rule-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <div>
+              <h4>Who can enter</h4>
+              <p><b>18+ (19+ in AL, NE)</b>, legal U.S. residents only (excludes territories). Unique Photo and Sony
+                employees and affiliates are not eligible.</p>
+            </div>
+          </div>
+          <div class="ccc-rule">
+            <svg class="ccc-rule-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8">
+              <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+              <path d="M8 8h8M8 12h8M8 16h5"></path>
+            </svg>
+            <div>
+              <h4>Camera &amp; file</h4>
+              <p>Must be shot on a <b>Sony camera</b> with EXIF data intact. Upload as <b>JPEG or TIFF</b>, resized
+                under 8MB per photo.</p>
+            </div>
+          </div>
+          <div class="ccc-rule">
+            <svg class="ccc-rule-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8">
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path>
+              <circle cx="12" cy="12" r="4"></circle>
+            </svg>
+            <div>
+              <h4>Original work only</h4>
+              <p>Your own photo, captured during the contest window. <b>Basic corrections only</b> &mdash; no AI
+                generation, heavy editing, or watermarks. Disqualified otherwise.</p>
+            </div>
+          </div>
+          <div class="ccc-rule">
+            <svg class="ccc-rule-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M3 8h18"></path>
+            </svg>
+            <div>
+              <h4>One entry per theme</h4>
+              <p>Up to <b>4 total submissions</b> &mdash; one per theme. Each must be unique and never entered
+                elsewhere.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JUDGING ============ -->
+  <section class="ccc-judging">
+    <div class="ccc-inner">
+      <div class="ccc-section-head">
+        <div class="ccc-eyebrow">How We Judge</div>
+        <h2 class="ccc-display">Judging criteria</h2>
+        <p>A three-person panel scores every eligible entry. Decisions are final and cannot be appealed.</p>
+      </div>
+      <div class="ccc-judge-grid">
+        <div class="ccc-judge-item">
+          <div class="ccc-pct">40%</div>
+          <h4>Impact</h4>
+          <div class="ccc-bar-track">
+            <div class="ccc-bar-fill fillfull" style="width:40%;"></div>
+            <div class="ccc-bar-fill fillmute" style="width:30%;"></div>
+            <div class="ccc-bar-fill fillmute" style="width:30%;"></div>
+          </div>
+          <p>Does it grab attention immediately, with a clear subject or moment?</p>
+        </div>
+        <div class="ccc-judge-item">
+          <div class="ccc-pct">30%</div>
+          <h4>Technical quality</h4>
+          <div class="ccc-bar-track">
+            <div class="ccc-bar-fill fillmute" style="width:40%;"></div>
+            <div class="ccc-bar-fill fillfull" style="width:30%;"></div>
+            <div class="ccc-bar-fill fillmute" style="width:30%;"></div>
+          </div>
+          <p>Sharpness, exposure, and lighting &mdash; precision in execution.</p>
+        </div>
+        <div class="ccc-judge-item">
+          <div class="ccc-pct">30%</div>
+          <h4>Creativity</h4>
+          <div class="ccc-bar-track">
+            <div class="ccc-bar-fill fillmute" style="width:40%;"></div>
+            <div class="ccc-bar-fill fillmute" style="width:30%;"></div>
+            <div class="ccc-bar-fill fillfull" style="width:30%;"></div>
+          </div>
+          <p>Original thought &mdash; unique, distinctive, unmistakably yours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KEY DATES ============ -->
+  <section>
+    <div class="ccc-inner">
+      <div class="ccc-section-head">
+        <div class="ccc-eyebrow">Mark Your Calendar</div>
+        <h2 class="ccc-display">Key dates</h2>
+      </div>
+      <div class="ccc-dates-track">
+        <div class="ccc-date-item">
+          <div class="ccc-date-dot">1</div>
+          <h4>Entries open</h4>
+          <p>June 15, 2026</p>
+        </div>
+        <div class="ccc-date-item">
+          <div class="ccc-date-dot">2</div>
+          <h4>Entries close</h4>
+          <p>August 28, 2026, 11:59 PM PT</p>
+        </div>
+        <div class="ccc-date-item">
+          <div class="ccc-date-dot">3</div>
+          <h4>Judging</h4>
+          <p>On or about September 15, 2026</p>
+        </div>
+        <div class="ccc-date-item">
+          <div class="ccc-date-dot">4</div>
+          <h4>Winner announced</h4>
+          <p>On or about September 30, 2026, via Instagram @UniquePhoto</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAR ============ -->
+  <div class="ccc-ctabar">
+    <p>Questions about your entry, file format, or eligibility? Email our team &mdash; we're happy to help before the
+      deadline.</p>
+    <div class="ccc-ctabar-actions">
+      <a class="ccc-btn ccc-btn-solid" href="mailto:contest@uniquephoto.com">Email Contest Team</a>
+      <a class="ccc-btn ccc-btn-outline-light"
+        href="https://cdn.uniquephoto.com/resources/uniquephoto/images/landing/creators-challenge/sony/Photo%20with%20Sony%20Camera%20Contest%20Official%20Rules.pdf" target="_blank">View
+        Official Rules (PDF)</a>
+    </div>
+  </div>
+
+</div>
