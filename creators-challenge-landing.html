@@ -1,13 +1,4 @@
-<!--
-  CREATORS CHALLENGE — PHOTO WITH SONY CAMERA CONTEST
-  Self-contained landing page section for Unique Photo's site CMS.
-  No header/footer/nav included — drop this block into the page body.
 
-  BEFORE PUBLISHING, please swap in the real values marked TODO:
-    - contest@uniquephoto.com          → confirmed inbox for entries
-    - links to each category's real submission form (currently mailto: prefilled entries)
-    - the "View Official Rules" link   → hosted PDF of the Sony Official Rules
--->
 <div class="ccc-wrap">
   <style>
     .ccc-wrap {
@@ -200,6 +191,12 @@
       align-items: center;
     }
 
+    .ccc-aperture-wrap img {
+      width: 30%;
+      position: absolute;
+      margin-left: -20px;
+    }
+
     .ccc-aperture {
       width: min(360px, 100%);
       height: auto;
@@ -221,32 +218,8 @@
       opacity: 0.45;
     }
 
-    .ccc-blades {
-      transform-origin: 200px 200px;
+    .ccc-aperture {
       animation: ccc-spin 50s linear infinite;
-    }
-
-    .ccc-blade {
-      stroke: rgba(0, 0, 0, 0.25);
-      stroke-width: 1;
-      mix-blend-mode: screen;
-      opacity: 0.85;
-    }
-
-    .ccc-blade-1 {
-      fill: var(--maroon);
-    }
-
-    .ccc-blade-2 {
-      fill: var(--mustard);
-    }
-
-    .ccc-blade-3 {
-      fill: var(--teal);
-    }
-
-    .ccc-blade-4 {
-      fill: var(--navy);
     }
 
     .ccc-hub {
@@ -387,7 +360,7 @@
       background: linear-gradient(135deg, #1c1712 0%, var(--ink) 60%);
       color: #fff;
       border-radius: 20px;
-      margin: 0 6vw;
+      margin: 0 2vw;
       margin-top: -150px;
       padding: 52px 6vw;
       display: grid;
@@ -686,8 +659,13 @@
         margin-bottom: 8px;
       }
 
+      .ccc-aperture-wrap img {
+        width: min(270px, 100%);
+      }
+
       .ccc-aperture {
-        width: 220px;
+
+        width: min(290px, 100%);
       }
 
       .ccc-cat-grid {
@@ -748,19 +726,10 @@
           aria-label="Illustrated camera aperture with four colored blades, one for each contest theme">
           <circle cx="200" cy="200" r="188" class="ccc-ring-outer"></circle>
           <circle cx="200" cy="200" r="168" class="ccc-ring-ticks"></circle>
-          <g class="ccc-blades">
-            <path class="ccc-blade ccc-blade-1" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
-              transform="rotate(0 200 200)"></path>
-            <path class="ccc-blade ccc-blade-2" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
-              transform="rotate(90 200 200)"></path>
-            <path class="ccc-blade ccc-blade-3" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
-              transform="rotate(180 200 200)"></path>
-            <path class="ccc-blade ccc-blade-4" d="M200,200 C166,150 156,90 200,42 C244,90 234,150 200,200 Z"
-              transform="rotate(270 200 200)"></path>
-          </g>
-          <circle cx="200" cy="200" r="54" class="ccc-hub"></circle>
-          <text x="200" y="209" class="ccc-hub-text" text-anchor="middle">&#402;/4</text>
         </svg>
+        <img
+          src="https://cdn.uniquephoto.com/resources/uniquephoto/images/landing/creators-challenge/sony/upxsony-cc-logo-v1.webp"
+          alt="Sony Creators Challenge" />
       </div>
     </div>
     <div class="herofill">&nbsp;</div>
@@ -1015,7 +984,8 @@
     <div class="ccc-ctabar-actions">
       <a class="ccc-btn ccc-btn-solid" href="mailto:contest@uniquephoto.com">Email Contest Team</a>
       <a class="ccc-btn ccc-btn-outline-light"
-        href="https://cdn.uniquephoto.com/resources/uniquephoto/images/landing/creators-challenge/sony/Photo%20with%20Sony%20Camera%20Contest%20Official%20Rules.pdf" target="_blank">View
+        href="https://cdn.uniquephoto.com/resources/uniquephoto/images/landing/creators-challenge/sony/Photo%20with%20Sony%20Camera%20Contest%20Official%20Rules.pdf"
+        target="_blank">View
         Official Rules (PDF)</a>
     </div>
   </div>
